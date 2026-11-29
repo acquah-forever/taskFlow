@@ -119,7 +119,7 @@ const Board = () => {
                     ) : (
                         <motion.div variants={parent} initial="hidden" animate="visible" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-start">
                             {cardDetails?.map((item) => (
-                                <NavLink key={item._id} to={`/title/${title._id}/card/${item._id}`}>
+                                <NavLink key={item._id} to={`/title/${title.id}/card/${item._id}`}>
                                     <motion.div variants={children} layout className="card bg-base-100 w-full min-h-35 h-auto cursor-pointer hover:bg-sky-700 hover:text-white transition-colors duration-400">
                                         <div className='flex justify-end p-2'>
                                             <X className='cursor-pointer' size={20} onClick={(e) => {
