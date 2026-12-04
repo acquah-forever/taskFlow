@@ -84,7 +84,7 @@ export const signup: RequestHandler<unknown, unknown, SignupInput, unknown> = as
                 message: "Invalid data",
                 errors: error.issues
             })
-        }
+        } 
         return next(error)
     }
 }
