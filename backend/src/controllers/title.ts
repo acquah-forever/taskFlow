@@ -61,7 +61,7 @@ export const updateTitle: RequestHandler<{ id: string }, unknown, UpdateTitleInp
             throw createHttpError(401, "User not authenticated")
         };
 
-        const validateData = updateTitleSchematitlesSchema.parse(req.body);
+        const validateData = updateTitleSchema.parse(req.body);
 
         const titleId = req.params.id
 
