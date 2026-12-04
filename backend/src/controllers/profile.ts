@@ -1,4 +1,3 @@
-
 import Profile from "../models/profile";
 import { RequestHandler } from "express";
 import createHttpError from "http-errors";
@@ -43,7 +42,7 @@ export const createProfile: RequestHandler<unknown, unknown, ProfileInput, unkno
             throw createHttpError(409, "Profile already exists");
         }
 
-        const newProfile = await Profile.create({user: authenticatedUser,...validatedData});
+        const newProfile = await Profile.create({ user: authenticatedUser, ...validatedData})
 
         res.status(201).json(newProfile);
 
