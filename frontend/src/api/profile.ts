@@ -16,7 +16,6 @@ export async function getProfile(): Promise<Profile | null> {
     })
 
         if (response.status === 404) return null;
-    
         if(!response.ok) {
         throw new Error ("Failed to get Profile. Try again later")
     };
@@ -37,7 +36,6 @@ export async function createProfile(data: ProfileInput): Promise<Profile> {
 
     if (!response.ok) {
     const error = await response.json().catch(() => null);
-
     throw new Error(error?.message || `Failed to create profile: ${response.status}`);
 }
 
