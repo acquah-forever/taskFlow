@@ -2,7 +2,7 @@ import Title from "../models/title";
 import { RequestHandler } from "express";
 import createHttpError from "http-errors";
 import mongoose from "mongoose";
-import { titlesSchema, TitleInput } from "../validations/title";
+import { titlesSchema, TitleInput, UpdateTitleInput, updateTitleSchema } from "../validations/title";
 import { ZodError } from "zod";
 
 
@@ -51,9 +51,9 @@ export const createTitle: RequestHandler<unknown, unknown, TitleInput, unknown> 
 
 };
 
-interface UpdateTitle extends Partial<TitleInput> { }
 
-export const updateTitle: RequestHandler<{ id: string }, unknown, UpdateTitle, unknown> = async (req, res, next) => {
+
+export const updateTitle: RequestHandler<{ id: string }, unknown, UpdateTitleInput, unknown> = async (req, res, next) => {
 
     try {
         const authenticatedUser = req.session.userId;
@@ -61,7 +61,7 @@ export const updateTitle: RequestHandler<{ id: string }, unknown, UpdateTitle, u
             throw createHttpError(401, "User not authenticated")
         };
 
-        const validateData = titlesSchema.parse(req.body);
+        const validateData = updateTitleSchematitlesSchema.parse(req.body);
 
         const titleId = req.params.id
 
