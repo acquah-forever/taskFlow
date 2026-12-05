@@ -68,9 +68,9 @@ const NavBar = () => {
                                     <button type='button' aria-label='Open account menu' className='flex items-center justify-center border border-white w-10 h-10 rounded-full bg-slate-700 shrink-0'>
                                         <span>{user.username.slice(0, 2)}</span>
                                     </button>
-                                    <div className='flex flex-col min-w-0 w-full'>
-                                        <p className='font-semibold text-sm sm:text-base break-word'>{profile.position}</p>
-                                        <p className='text-sm text-white/80 break-word'>{profile.bio}</p>
+                                    <div className='flex flex-col min-w-0  text-amber-400 w-full'>
+                                        <p className='font-semibold'>{profile?.position}</p>
+                                        <p className='font-semibold'>{profile?.bio}</p>
                                     </div>
                                 </div>
                                 <div className='flex justify-end'>
