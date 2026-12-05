@@ -29,7 +29,7 @@ const NavBar = () => {
 
     const parent = {
         hidden: { opacity: 0 },
-        visible: { opacity: 1, y: 0, transition: { staggerChildren: 0.2, duration: 0.1 } }
+        visible: { opacity: 1, y: 0, transition: { staggerChildren: 0.3, duration: 0.1 } }
     };
 
     const children = {
@@ -61,16 +61,16 @@ const NavBar = () => {
             </div>
             <AnimatePresence>
                 {open === 1 && (
-                    <motion.div ref={cardRef} variants={parent} initial="hidden" animate="visible" exit={{ opacity: 0, y: 50 }}  className=' absolute top-full left-0 z-50 w-full bg-pink-900 text-white flex sm:hidden space-y-4 px-2 py-4 border border-t-0 border-l-0 border-r-0 border-white'>
+                    <motion.div ref={cardRef} variants={parent} initial="hidden" animate="visible" exit={{ opacity: 0, y: 50 }} className=' absolute top-full left-0 z-50 w-full bg-pink-900 text-white flex sm:hidden space-y-4 px-2 py-4 border border-t-0 border-l-0 border-r-0 border-white'>
                         {!isLoading && user ? (
                             <motion.div variants={children} className='w-full px-3 flex flex-col space-y-4'>
                                 <div className='flex flex-col sm:flex-row items-start sm:items-center gap-3'>
                                     <button type='button' aria-label='Open account menu' className='flex items-center justify-center border border-white w-10 h-10 rounded-full bg-slate-700 shrink-0'>
                                         <span>{user.username.slice(0, 2)}</span>
                                     </button>
-                                    <div className='flex flex-col min-w-0  text-amber-400 w-full'>
-                                        <p className='font-semibold'>{profile?.position}</p>
-                                        <p className='font-semibold'>{profile?.bio}</p>
+                                    <div className="flex flex-col w-full min-w-0 bg-white text-black p-2">
+                                        <p className="font-semibold text-base">{profile?.position}</p>
+                                        <p className="text-sm whitespace-normal break-words">{profile?.bio}</p>
                                     </div>
                                 </div>
                                 <div className='flex justify-end'>
