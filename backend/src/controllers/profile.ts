@@ -1,8 +1,7 @@
-
 import Profile from "../models/profile";
 import { RequestHandler } from "express";
 import createHttpError from "http-errors";
-import { profileSchema, updateProfileSchema, ProfileInput } from "../validations/profile";
+import { profileSchema, updateProfileSchema, ProfileInput, UpdateProfileInput } from "../validations/profile";
 import { ZodError } from "zod";
 import mongoose from "mongoose";
 
@@ -43,7 +42,7 @@ export const createProfile: RequestHandler<unknown, unknown, ProfileInput, unkno
             throw createHttpError(409, "Profile already exists");
         }
 
-        const newProfile = await Profile.create({user: authenticatedUser,...validatedData});
+        const newProfile = await Profile.create({ user: authenticatedUser, ...validatedData})
 
         res.status(201).json(newProfile);
 
@@ -65,7 +64,10 @@ export const createProfile: RequestHandler<unknown, unknown, ProfileInput, unkno
     }
 };
 
-export const updatedProfile: RequestHandler<{ id: string }, unknown, Partial<ProfileInput>, unknown> = async (req, res, next) => {
+
+
+
+export const updatedProfile: RequestHandler<{ id: string }, unknown, UpdateProfileInput, unknown> = async (req, res, next) => {
     try {
         const authenticatedUser = req.session.userId;
 

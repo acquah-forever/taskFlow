@@ -6,4 +6,7 @@ export const titlesSchema = z.object({
 
 }).strict();
 
+export const updateTitleSchema = titlesSchema.partial();
+
 export type TitleInput = z.infer<typeof titlesSchema>;
+export type UpdateTitleInput = z.infer<typeof updateTitleSchema>;

@@ -3,9 +3,9 @@ import { getProfile, createProfile, updatedProfile } from '../controllers/profil
 
 const router = express.Router();
 
-router.get('/', getProfile);
-router.post('/', createProfile);
-router.patch('/:id', updatedProfile);
+router.get("/", getProfile);
+router.post("/", createProfile);
+router.patch("/:id", updatedProfile)
 
 
 export default router;
