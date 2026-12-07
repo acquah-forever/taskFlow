@@ -1,5 +1,4 @@
 import { useLogout, useAuthenticatedUser } from '../hooks/users';
-import { useGetProfile } from '../hooks/profile';
 import { Menu, X } from 'lucide-react';
 import { useToggle } from "../hooks/open";
 import { useNavigate } from 'react-router-dom';
@@ -12,7 +11,6 @@ import { useRef } from 'react';
 
 const NavBar = () => {
     const { data: user, isLoading } = useAuthenticatedUser()
-    const { data: profile } = useGetProfile();
     const { mutate: logOut } = useLogout();
     const { open, handleClick } = useToggle();
     const navigate = useNavigate();
@@ -68,10 +66,7 @@ const NavBar = () => {
                                     <button type='button' aria-label='Open account menu' className='flex items-center justify-center border border-white w-10 h-10 rounded-full bg-slate-700 shrink-0'>
                                         <span>{user.username.slice(0, 2)}</span>
                                     </button>
-                                    <div className="flex flex-col w-full min-w-0 bg-white text-black p-2">
-                                        <p className="font-semibold text-base">{profile?.position}</p>
-                                        <p className="text-sm whitespace-normal break-words">{profile?.bio}</p>
-                                    </div>
+    
                                 </div>
                                 <div className='flex justify-end'>
                                     <button type='button' className="btn btn-active btn-accent sm:hidden" onClick={handleLogout}>Logout</button>
