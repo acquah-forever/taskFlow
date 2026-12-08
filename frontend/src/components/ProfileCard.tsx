@@ -52,7 +52,7 @@ const ProfileCard = ({ handleClick }: ProfileCardProps) => {
                 <div className="card bg-base-100 w-60 sm:w-70">
                     <div className="card-body">
                         <motion.div variants={children} className='flex justify-between'>
-                            <h1 className='uppercase text-xs text-slate-500 font-semibold'>Account</h1>
+                            <h1 className='uppercase text-xs text-slate-500 font-semibold'>Account Info</h1>
                             <button type='button' aria-label='Close account menu' onClick={() => handleClick(2)}>
                                 <X className='cursor-pointer' size={20} />
                             </button>
