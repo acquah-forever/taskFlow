@@ -78,7 +78,7 @@ const ProfileCard = ({ handleClick }: ProfileCardProps) => {
                                 <p>{profile.bio}</p>
                             </motion.div>
                         ) : (
-                            <motion.p variants={children}>No profile information available.</motion.p>
+                            <motion.p variants={children}>No profile information is available.</motion.p>
                         )}
                         <div className='divider'></div>
                         {!isPending && user &&
