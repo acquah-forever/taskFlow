@@ -83,7 +83,7 @@ const Board = () => {
                     <motion.div variants={parent} initial="hidden" animate="visible" className="mt-7">
                         <button className="btn btn-md" onClick={() => handleClick(1)}>Create Task</button>
                     </motion.div>
-                ) : (<p className='text-white'>Login to access TaskFlow</p>)
+                ) : (<p className='text-white'>Login to Access TaskFlow</p>)
             }
             {
                 open === 1 &&

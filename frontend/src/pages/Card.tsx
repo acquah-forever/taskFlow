@@ -1,14 +1,10 @@
-import { useParams } from "react-router-dom";
+import NavBar from "../components/NavBar";
 
 const CardDetails = () => {
 
-    const { titleId, cardId } = useParams();
-
-    console.log(titleId);
-    console.log(cardId);
-
     return (
         <div>
+            <NavBar />
             <h1>Individual Card Details</h1>
         </div>
     );
