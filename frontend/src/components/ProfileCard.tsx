@@ -49,7 +49,7 @@ const ProfileCard = ({ handleClick }: ProfileCardProps) => {
 
     return (
             <motion.div variants={parent} initial="hidden" animate="visible" ref={cardRef} className='hidden absolute z-50 top-12 right-0 sm:flex justify-end text-black'>
-                <div className="card bg-base-100 w-60 sm:w-70">
+                <div className="card bg-base-100 w-80 sm:w-85">
                     <div className="card-body">
                         <motion.div variants={children} className='flex justify-between'>
                             <h1 className='uppercase text-xs text-slate-500 font-semibold'>Account Info</h1>
