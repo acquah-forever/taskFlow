@@ -24,6 +24,19 @@ export async function getTitle(): Promise<Title[]> {
     return response.json()
 }
 
+export async function getTitleById(id: string): Promise<Title> {
+    const response = await fetch(`${API_URL}/title/${id}`, {
+        credentials: "include"
+    });
+
+    if (!response.ok) {
+        const error = await response.json().catch(() => null);
+        throw new Error(error?.message || `Failed to load title: ${response.status}`);
+    }
+
+    return response.json();
+}
+
 export async function createTitle(data: TitleInput): Promise<Title> {
     const response = await fetch(`${API_URL}/title`, {
         method: "POST",
