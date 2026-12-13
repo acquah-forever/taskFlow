@@ -16,7 +16,7 @@ const App = () => {
         <Route path='/board' element={<Board />} />
         <Route path='/login' element={<Login />} />
         <Route path='/signup' element={<SignUp />} />
-        <Route path="/title/:titleId/card/:cardId" element={<Card />} />
+        <Route path="/title/:titleId/" element={<Card />} />
       </Routes>
       </div>
     </div>
