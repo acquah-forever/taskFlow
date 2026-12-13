@@ -24,6 +24,37 @@ export const getTitle: RequestHandler = async (req, res, next) => {
 };
 
 
+export const getTitleById: RequestHandler = async (req, res, next) => {
+    try {
+        const authenticatedUser = req.session.userId;
+        if (!authenticatedUser) {
+            throw createHttpError(401, "User not authenticated")
+        };
+
+        const id = req.params.id;
+
+        if (!mongoose.isValidObjectId(id)) {
+            throw createHttpError(400, "Invalid title id")
+        }
+
+        const title = await Title.findById({
+            _id: id,
+            user: req.session.userId
+        });
+
+        if (!title) {
+            throw createHttpError(404, "Board not found");
+        }
+
+        res.status(200).json(title);
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+
 export const createTitle: RequestHandler<unknown, unknown, TitleInput, unknown> = async (req, res, next) => {
     try {
         const authenticatedUser = req.session.userId;
