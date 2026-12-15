@@ -1,11 +1,24 @@
 import NavBar from "../components/NavBar";
+import { useParams } from "react-router-dom";
+import { useGetTitleById } from "../hooks/title";
 
 const CardDetails = () => {
+        const { titleId } = useParams<{ titleId: string }>();
+        const { data:cardTitle, isLoading, isError } = useGetTitleById(titleId ?? '');
 
-    return (
+return (
         <div>
             <NavBar />
-            <h1>Individual Card Details</h1>
+            {isLoading ? (
+                <p className="text-white">Loading Board...</p>
+            ) : isError ? (
+                <p className="text-red-500">Failed to load board. Please try again.</p>
+            ) : cardTitle ? (
+                <div className="p-5">
+                    <h1 className="text-white text-2xl font-bold">{cardTitle.title}</h1>
+                    <p className="text-white mt-2">{cardTitle.description}</p>
+                </div>
+            ) : null}
         </div>
     );
 };
