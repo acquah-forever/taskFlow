@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
-import { getTitle, createTitle, updateTitle, deleteTitle, type TitleInput } from "../api/title"; 
+import { getTitle, getTitleById, createTitle, updateTitle, deleteTitle, type TitleInput } from "../api/title"; 
 
 
 export function useGetTitle() {
@@ -10,6 +10,15 @@ export function useGetTitle() {
         refetchOnWindowFocus: false
     })
 };
+
+export function useGetTitleById(id: string) {
+    return useQuery({
+        queryKey: ["title", id],
+        queryFn: () => getTitleById(id),
+        enabled: Boolean(id),
+        retry: false
+    });
+}
 
 export function useCreateTitle() {
     const queryClient = useQueryClient();

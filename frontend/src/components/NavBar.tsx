@@ -1,4 +1,5 @@
 import { useLogout, useAuthenticatedUser } from '../hooks/users';
+import { NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react';
 import { useToggle } from "../hooks/open";
 import { useNavigate } from 'react-router-dom';
@@ -38,7 +39,7 @@ const NavBar = () => {
     return (
         <div className="relative">
             <div className="bg-pink-900 text-white flex justify-between items-center px-1 py-3">
-                <h1>myBoards</h1>
+                <NavLink to ={'/board'}>myBoards</NavLink>
                 <h1 className="text-sm sm:text-md md:text-xl font-bold">TaskFlow</h1>
                 <div className="flex items-center space-x-4">
                     {!isLoading && user && <h1 className="hidden sm:flex">Welcome</h1>}
