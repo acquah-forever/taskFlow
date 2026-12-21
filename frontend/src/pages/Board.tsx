@@ -95,12 +95,12 @@ const Board = () => {
                             </div>
                             <motion.h2 variants={parent} initial="hidden" animate="visible" className="card-title text-sm font-normal mb-1">Board Title</motion.h2>
                             <motion.input variants={parent} initial="hidden" animate="visible" type="text" placeholder="Type here" className="input mb-1 outline-0"
-                                {...register('title', { required: "Title is required" })} />
+                                {...register('title', { required: "Title needs to be filled" })} />
                             {errors.title && <p className='text-xs text-red-500 mb-2'>{errors.title.message}</p>}
 
                             <motion.h2 variants={parent} initial="hidden" animate="visible" className="card-title text-sm font-normal mb-1">Board Description</motion.h2>
                             <motion.input variants={parent} initial="hidden" animate="visible" type="text" placeholder="Type here" className="input mb-1 outline-0"
-                                {...register('description', { required: "Description is required" })} />
+                                {...register('description', { required: "Description needs to be filled" })} />
                             {errors.description && <p className='text-xs text-red-500'>{errors.description.message}</p>}
                             <div className="card-actions mt-5">
                                 <button disabled={isPending} type='submit' className="cursor-pointer bg-sky-500 py-2 px-4 rounded text-white">{isPending ? 'Creating' : 'Create'}</button>
