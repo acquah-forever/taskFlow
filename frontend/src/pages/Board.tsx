@@ -126,7 +126,7 @@ const Board = () => {
                                                 e.preventDefault();
                                                 e.stopPropagation();
                                                 handleDelete(item._id);
-                                            }} />
+                                            }} /> 
                                         </div>
                                         <div className='px-2'>
                                             <h1 className="font-semibold text-md mb-1 text-justify">{item.title}</h1>
