@@ -54,7 +54,6 @@ export async function updateProfile(id: string, data:ProfileInput): Promise<Prof
 
     if (!response.ok) {
     const error = await response.json().catch(() => null);
-
     throw new Error(error?.message || `Failed to update profile: ${response.status}`);
 }
 
