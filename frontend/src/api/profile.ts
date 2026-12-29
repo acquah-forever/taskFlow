@@ -17,8 +17,9 @@ export async function getProfile(): Promise<Profile | null> {
 
         if (response.status === 404) return null;
         if(!response.ok) {
-        throw new Error ("Failed to get Profile. Try again later")
-    };
+            const error = await response.json().catch(() => null);
+            throw new Error(error?.message || `Failed to get profile: ${response.status}`);
+        };
 
     return response.json()
 };
@@ -54,7 +55,6 @@ export async function updateProfile(id: string, data:ProfileInput): Promise<Prof
 
     if (!response.ok) {
     const error = await response.json().catch(() => null);
-
     throw new Error(error?.message || `Failed to update profile: ${response.status}`);
 }
 
