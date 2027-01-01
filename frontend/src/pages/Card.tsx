@@ -12,7 +12,7 @@ const CardDetails = () => {
             {isLoading ? (
                 <p className="text-white">Loading Board...</p>
             ) : isError ? (
-                <p className="text-red-500">Failed to load board. Please try again.</p>
+                <p className="text-red-500">Failed to load board. Try again later.</p>
             ) : cardTitle ? (
                 <div className="p-5">
                     <h1 className="text-white text-2xl font-bold">{cardTitle.title}</h1>
