@@ -60,7 +60,7 @@ export const createTasks: RequestHandler<unknown, unknown, TasksInput, unknown> 
 
         const validateData = tasksSchema.parse(req.body);
 
-        const newTask = await Tasks.create({user: authenticatedUser,...validateData});
+        const newTask = await Tasks.create({users: authenticatedUser,...validateData});
 
         res.status(201).json(newTask);
     }
